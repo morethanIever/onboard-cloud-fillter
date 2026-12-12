@@ -1,0 +1,6 @@
+data/
+*.npy
+*.onnx
+*.engine
+wandb/
+__pycache__/
