@@ -1,0 +1,14 @@
+name: R8_tiny_4b
+arch: tiny_unet
+encoder: tiny_unet
+encoder_weights: null
+bands: 4
+ROOT: /kaggle/input/datasets/enyaoh/cloudsen12-l1c-cache/data/cache
+ckpt_dir: /kaggle/working/checkpoints
+batch_size: 16
+epochs: 40
+lr: 0.001
+weight_decay: 0.0001
+patience: 8
+seed: 42
+wandb: true

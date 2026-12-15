@@ -1,0 +1,14 @@
+name: R6_effl0_4b
+arch: unet
+encoder: tu-efficientnet_lite0
+encoder_weights: imagenet
+bands: 4
+ROOT: /kaggle/input/datasets/enyaoh/cloudsen12-l1c-cache/data/cache
+ckpt_dir: /kaggle/working/checkpoints
+batch_size: 16
+epochs: 40
+lr: 0.001
+weight_decay: 0.0001
+patience: 8
+seed: 42
+wandb: true

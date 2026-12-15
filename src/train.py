@@ -119,8 +119,9 @@ def main(cfg):
            "best_val_miou": round(best, 4), "epochs_run": epoch + 1,
            **{f"test_{k}": v for k, v in test.items()}}
     print(row)
-    out = "results/runs.csv"
-    pd.DataFrame([row]).to_csv(out, mode="a", header=not os.path.exists(out), index=False)
+    out = "results/runs_kaggle.csv"
+    if not cfg.get("smoke"):
+        pd.DataFrame([row]).to_csv(out, mode="a", header=not os.path.exists(out), index=False)
     if wb:
         wb.summary.update(row); wb.finish()
 
@@ -130,8 +131,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--config", required=True)
     p.add_argument("--root")
+    p.add_argument("--epochs", type=int)
+    p.add_argument("smoke")
     a = p.parse_args()
     cfg = yaml.safe_load(open(a.config))
     if a.root:
         cfg["root"] = a.root
+    if a.epochs:
+        cfg["epochs"] = a.epochs
+    if a.smoke:
+        cfg.update(epochs=1, wandb=False, smoke=True, name=cfg["name"] + "_smoke")
     main(cfg)
