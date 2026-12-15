@@ -132,7 +132,8 @@ if __name__ == "__main__":
     p.add_argument("--config", required=True)
     p.add_argument("--root")
     p.add_argument("--epochs", type=int)
-    p.add_argument("--smoke", action="store_true", help="1 epoch, no W&B, no runs.csv row")    a = p.parse_args()
+    p.add_argument("--smoke", action="store_true", help="1 epoch, no W&B, no runs.csv row")    
+    a = p.parse_args()
     cfg = yaml.safe_load(open(a.config))
     if a.root:
         cfg["root"] = a.root
