@@ -1,0 +1,14 @@
+name: R3_mnv3s_13b
+arch: unet
+encoder: tu-mobilenetv3_small_100
+encoder_weights: imagenet
+bands: 13               # 13 or 4
+ROOT: /kaggle/input/datasets/enyaoh/cloudsen12-l1c-cache/data/cache   # overridden by --root
+ckpt_dir: /kaggle/working/checkpoints
+batch_size: 16
+epochs: 40
+lr: 0.001
+weight_decay: 0.0001
+patience: 8
+seed: 42
+wandb: true
