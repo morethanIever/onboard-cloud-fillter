@@ -1,2 +1,0 @@
-run,encoder,bands,params_M,size_MB_fp32,best_val_miou,epochs_run,test_iou_clear,test_iou_thick,test_iou_thin,test_iou_shadow,test_miou,test_cloud_p,test_cloud_r,test_cloud_f1,test_shadow_p,test_shadow_r,test_shadow_f1,test_notusable_p,test_notusable_r,test_notusable_f1
-R3_mnv3s_13b,tu-mobilenetv3_small_100,13,3.588,14.52,0.6523,40,0.8266,0.8205,0.4802,0.604,0.6828,0.8685,0.9168,0.892,0.6881,0.8318,0.7531,0.8709,0.9463,0.907
